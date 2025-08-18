@@ -1,36 +1,24 @@
-# discordpy-startup
+# Quiz Discord Bot
 
-[![Deploy](https://www.herokucdn.com/deploy/button.svg)](https://heroku.com/deploy)
+Discordサーバー上で使える「進化型謎解きクイズBot」です。  
+OpenAI APIを活用して毎回ちがう問題を自動生成し、DBに履歴も残せます。
 
-- Herokuでdiscord.pyを始めるテンプレートです。
-- Use Template からご利用ください。
-- 使い方はこちら： [Discord Bot 最速チュートリアル【Python&Heroku&GitHub】 - Qiita](https://qiita.com/1ntegrale9/items/aa4b373e8895273875a8)
+---
 
-## 各種ファイル情報
+## 主な機能
 
-### discordbot.py
-PythonによるDiscordBotのアプリケーションファイルです。
+- `/quiz` … クイズパネルを表示（ボタンで挑戦・成績・週間ランキングが見れる）
+- クイズ出題（AI自動生成＆DBキャッシュ）、解答判定、スキル・連勝トラッキング
+- 成績（平均タイム・正解率など）や週間ランキングの集計
+- コマンドは「管理者ユーザーのみ」利用可
 
-### requirements.txt
-使用しているPythonのライブラリ情報の設定ファイルです。
+---
 
-### Procfile
-Herokuでのプロセス実行コマンドの設定ファイルです。
+## セットアップ方法
 
-### runtime.txt
-Herokuでの実行環境の設定ファイルです。
-
-### app.json
-Herokuデプロイボタンの設定ファイルです。
-
-### .github/workflows/flake8.yaml
-GitHub Actions による自動構文チェックの設定ファイルです。
-
-### .gitignore
-Git管理が不要なファイル/ディレクトリの設定ファイルです。
-
-### LICENSE
-このリポジトリのコードの権利情報です。MITライセンスの範囲でご自由にご利用ください。
-
-### README.md
-このドキュメントです。
+### 1. 必要な環境変数（.envファイルで管理）
+```env
+DISCORD_BOT_TOKEN=あなたのDiscordBotトークン
+DATABASE_URL=postgres://ユーザー:パスワード@ホスト:5432/データベース名
+OPENAI_API_KEY=sk-xxxx...
+ALLOWED_USERS=123456789012345678,234567890123456789  # カンマ区切りで管理者ID
